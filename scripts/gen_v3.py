@@ -74,7 +74,7 @@ def statusbar():
         else:
             o.append(text(x + 14, 28, ws, 12, DIM, "middle"))
     pill(392, 416)
-    o.append(text(600, 28, "kivi@kivipi: ~/profile — nvim README.md", 12, TXT, "middle"))
+    o.append(text(600, 28, "kivi: ~/profile — nvim README.md", 12, TXT, "middle"))
 
     pill(882, 308)
     # cpu sparkline (animated)
@@ -186,8 +186,8 @@ def hero():
     o.append(f'<ellipse cx="{fx}" cy="{fy}" rx="128" ry="13" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/>')
     # captions
     o.append(f'<rect y="{H-70}" width="{W}" height="70" fill="url(#fade)"/>')
-    o.append(text(40, H - 28, "kivi@kivipi:~$ look up", 13, "#9a9a9a"))
-    o.append(f'<rect x="230" y="{H-41}" width="9" height="16" fill="#e6e6e6">{blink()}</rect>')
+    o.append(text(40, H - 28, "kivi:~$ look up", 13, "#9a9a9a"))
+    o.append(f'<rect x="172" y="{H-41}" width="9" height="16" fill="#e6e6e6">{blink()}</rect>')
     o.append(text(W - 40, H - 28, "K  I  V  I   ·   AI SOLUTIONS & CLOUD ENGINEER", 13, "#e6e6e6", "end", ls="1"))
     save("hero.svg", svg(W, H, o, "".join(defs)))
 
@@ -195,7 +195,7 @@ def hero():
 # ------------------------------------------------------------------ neofetch
 def neofetch():
     W, H = 1200, 470
-    o = window(10, 10, W - 20, H - 20, "kivi@kivipi: ~ — neofetch")
+    o = window(10, 10, W - 20, H - 20, "kivi: ~ — neofetch")
     g = gen_assets.avatar(grid_only=True)
     pal = {"1": "#151515", "2": "#2e2e2e", "3": "#4c4c4c", "4": "#737373", "5": "#a3a3a3", "6": "#d4d4d4"}
     S, ox, oy = 10, 60, 74
@@ -215,7 +215,7 @@ def neofetch():
     o.append(f'<rect x="{ox+16*S}" y="{oy+22*S}" width="{3*S}" height="{S}" fill="#efefef">{blink()}</rect>')
 
     lx, vx, y0, lh = 450, 560, 82, 25
-    rows = [("", "kivi@kivipi"), ("", "─" * 28),
+    rows = [("", "kivi"), ("", "─" * 28),
             ("role", "AI Solutions & Cloud Engineer"),
             ("os", "Zorin OS · Ubuntu Server (headless)"),
             ("host", "Raspberry Pi · CasaOS"),
@@ -241,8 +241,8 @@ def neofetch():
     for i, c in enumerate(grays[1:]):
         o.append(f'<rect x="{lx + i*34}" y="{py}" width="30" height="16" fill="{c}"/>')
     # prompt
-    o.append(text(lx, H - 40, "kivi@kivipi:~$", 14, "#9a9a9a"))
-    o.append(f'<rect x="{lx+128}" y="{H-54}" width="9" height="17" fill="#e6e6e6">{blink()}</rect>')
+    o.append(text(lx, H - 40, "kivi:~$", 14, "#9a9a9a"))
+    o.append(f'<rect x="{lx+70}" y="{H-54}" width="9" height="17" fill="#e6e6e6">{blink()}</rect>')
     save("neofetch.svg", svg(W, H, o))
 
 
@@ -313,8 +313,8 @@ def glitch():
     # fortune box
     bx, by, bw, bh = 48, 300, 470, 220
     o.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="#050505" fill-opacity=".92" stroke="#3a3a3a"/>')
-    o.append(text(bx + 22, by + 34, "kivi@kivipi:~$ fortune", 13, "#9a9a9a"))
-    quotes = [("Talk is cheap.", "Show me the code.", "Linus Torvalds"),
+    o.append(text(bx + 22, by + 34, "kivi:~$ fortune", 13, "#9a9a9a"))
+    quotes = [("I didn't expect anything,", "and so I was amazed by everything.", "Anton Chekhov"),
               ("Simplicity is prerequisite", "for reliability.", "Edsger W. Dijkstra"),
               ("Make it work, make it right,", "make it fast.", "Kent Beck"),
               ("Premature optimization is", "the root of all evil.", "Donald Knuth"),
@@ -366,7 +366,7 @@ def stack():
     # tmux status line
     o.append(f'<rect x="10" y="{H-44}" width="{W-20}" height="34" fill="#151515"/>')
     o.append(text(30, H - 22, "[kivi] 0:cloud  1:ops  2:code  3:ai+data*", 12, TXT))
-    o.append(text(W - 30, H - 22, "kivipi  ·  tmux 3.4", 12, DIM, "end"))
+    o.append(text(W - 30, H - 22, "kivi  ·  tmux 3.4", 12, DIM, "end"))
     save("stack.svg", svg(W, H, o))
 
 
@@ -386,7 +386,7 @@ def monitor():
 
     # cpu graph: scrolling dot field
     gx, gy, gw, gh = 20, 20, 1160, 190
-    panel(gx, gy, gw, gh, "¹cpu", "commits · builds · coffee")
+    panel(gx, gy, gw, gh, "¹cpu", "commits · builds · tea")
     defs = [f'<clipPath id="cg"><rect x="{gx+10}" y="{gy+14}" width="{gw-210}" height="{gh-24}"/></clipPath>']
     cols = 240
     seq = []
@@ -440,7 +440,7 @@ def monitor():
     # temps
     tx, ty, tw, th = 740, 232, 440, 120
     panel(tx, ty, tw, th, "³sensors")
-    for i, (k, v) in enumerate([("brain", "72°C"), ("coffee", "91°C"), ("raspberry pi", "47°C")]):
+    for i, (k, v) in enumerate([("brain", "72°C"), ("tea", "91°C"), ("raspberry pi", "47°C")]):
         y = ty + 36 + i * 28
         o.append(text(tx + 22, y, k, 12, TXT))
         o.append(f'<path d="M{tx+150} {y-4}H{tx+tw-90}" stroke="#2a2a2a" stroke-dasharray="2 4"/>')

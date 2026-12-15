@@ -93,7 +93,7 @@ def banner():
     o.append(f'<text x="{tx}" y="{ty+ts+64}" fill="#8a8a8a" font-size="14" font-family="{MONO}">aws · serverless · genai · devops · homelab</text>')
     # blinking cursor
     o.append(f'<rect x="{tx}" y="{ty+ts+80}" width="11" height="18" fill="#f2f2f2"><animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="1.1s" repeatCount="indefinite"/></rect>')
-    o.append(f'<text x="{tx+20}" y="{ty+ts+95}" fill="#5a5a5a" font-size="12" font-family="{MONO}">kivi@kivipi:~$</text>')
+    o.append(f'<text x="{tx+20}" y="{ty+ts+95}" fill="#5a5a5a" font-size="12" font-family="{MONO}">kivi:~$</text>')
     # title block (blueprint stamp)
     o.append(f'<g font-family="{MONO}" font-size="9" fill="#777"><rect x="586" y="58" width="180" height="58" fill="none" stroke="#444"/>'
              '<path d="M586 77H766M586 96H766M676 77V116" stroke="#444"/>'

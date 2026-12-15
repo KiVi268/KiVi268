@@ -4,7 +4,7 @@
 
 <img src="./assets/hero.svg" width="100%" alt="A hooded figure standing in rippling water under ringed planets — KIVI, AI Solutions & Cloud Engineer" />
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&pause=1200&color=E6E6E6&background=00000000&center=true&vCenter=true&width=600&lines=kivi@kivipi:~$+whoami;AI+Solutions+%26+Cloud+Engineer;AWS+%C2%B7+Serverless+%C2%B7+GenAI+%C2%B7+DevOps;status:+shipping+an+E2E-encrypted+messenger" alt="Typing SVG" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&pause=1200&color=E6E6E6&background=00000000&center=true&vCenter=true&width=600&lines=kivi:~$+whoami;AI+Solutions+%26+Cloud+Engineer;AWS+%C2%B7+Serverless+%C2%B7+GenAI+%C2%B7+DevOps;status:+shipping+an+E2E-encrypted+messenger" alt="Typing SVG" /></a>
 
 <img src="./assets/kivi-concept.svg" width="100%" alt="System ecstasy — the concept of kivi" />
 
@@ -30,6 +30,6 @@
 
 <img src="./assets/banner.svg" width="100%" alt="Blueprint sheet: KIVI in periodic-table tiles" />
 
-<sub><code>EOF — ./KiVi268 · built with too much coffee and not enough sleep</code></sub>
+<sub><code>EOF — ./KiVi268 · built with too much tea and not enough sleep</code></sub>
 
 </div>

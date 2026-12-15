@@ -191,7 +191,7 @@
 <text x="70" y="224" fill="#f2f2f2" font-size="22" font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono',monospace" letter-spacing="2">AI SOLUTIONS &amp; CLOUD ENGINEER</text>
 <text x="70" y="250" fill="#8a8a8a" font-size="14" font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono',monospace">aws · serverless · genai · devops · homelab</text>
 <rect x="70" y="266" width="11" height="18" fill="#f2f2f2"><animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="1.1s" repeatCount="indefinite"/></rect>
-<text x="90" y="281" fill="#5a5a5a" font-size="12" font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono',monospace">kivi@kivipi:~$</text>
+<text x="90" y="281" fill="#5a5a5a" font-size="12" font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono',monospace">kivi:~$</text>
 <g font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono',monospace" font-size="9" fill="#777"><rect x="586" y="58" width="180" height="58" fill="none" stroke="#444"/><path d="M586 77H766M586 96H766M676 77V116" stroke="#444"/><text x="594" y="71">DWG: KIVI-268 / README</text><text x="594" y="90">SCALE 1:1</text><text x="684" y="90">REV. 2026</text><text x="594" y="109">SHEET 01/01</text><text x="684" y="109">© KiVi268</text></g>
 <rect width="1200" height="400" fill="url(#vig)"/>
 <rect x=".5" y=".5" width="1199" height="399" fill="none" stroke="#2a2a2a"/>
