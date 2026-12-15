@@ -69,8 +69,8 @@ def banner():
 
     # --- scattered formulas
     formulas = [(560, 40, "∮ E·dl = −dΦ/dt"), (720, 372, "f(x) = Σ aₙ·cos(nωx)"), (40, 32, "λ = h / p"),
-                (630, 330, "∇·B = 0"), (420, 380, "O(n log n)"), (1110, 30, "TLS 1.3"), (1110, 385, "AES-256-GCM"),
-                (210, 376, "x25519 → HKDF → ratchet")]
+                (630, 330, "∇·B = 0"), (420, 380, "O(n log n)"), (1110, 30, "e^{iπ} + 1 = 0"), (1090, 385, "P ≟ NP"),
+                (210, 376, "∫ f(x) dx")]
     for x, y, t in formulas:
         o.append(f'<text x="{x}" y="{y}" fill="#5a5a5a" font-size="12" font-family="{MONO}" font-style="italic">{esc(t)}</text>')
     # sine wave
@@ -233,6 +233,7 @@ def poster():
         o.append(f'<text x="70" y="{340+i*20}" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#cfcfcf">{esc(ln)}</text>')
     o.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" fill="none" stroke="#2e2e2e"/></svg>')
     open(f"{OUT}/kivi-concept.svg", "w").write("\n".join(o))
+
 
 
 banner(); avatar(); poster()
