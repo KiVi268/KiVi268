@@ -314,13 +314,10 @@ def glitch():
     bx, by, bw, bh = 48, 300, 470, 220
     o.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="#050505" fill-opacity=".92" stroke="#3a3a3a"/>')
     o.append(text(bx + 22, by + 34, "kivi:~$ fortune", 13, "#9a9a9a"))
-    quotes = [("I didn't expect anything,", "and so I was amazed by everything.", "Anton Chekhov"),
-              ("Simplicity is prerequisite", "for reliability.", "Edsger W. Dijkstra"),
-              ("Make it work, make it right,", "make it fast.", "Kent Beck"),
-              ("Premature optimization is", "the root of all evil.", "Donald Knuth"),
-              ("Any sufficiently advanced technology", "is indistinguishable from magic.", "Arthur C. Clarke")]
+    quotes = [("I didn't expect anything,", "and so I was amazed by everything.", "Anton Chekhov")]
     for i, (a, b, who) in enumerate(quotes):
-        o.append(f'<g opacity="{1 if i == 0 else 0}">{cycle(i, len(quotes), 30)}'
+        anim = cycle(i, len(quotes), 30) if len(quotes) > 1 else ""
+        o.append(f'<g opacity="{1 if i == 0 else 0}">{anim}'
                  + text(bx + 22, by + 92, "“" + a, 20, HI, font=SANS, weight="700")
                  + text(bx + 22, by + 122, b + "”", 20, HI, font=SANS, weight="700")
                  + text(bx + 22, by + 170, "— " + who, 13, "#9a9a9a") + '</g>')
