@@ -2,8 +2,7 @@
 """Generates the monochrome SVG assets for the KiVi268 profile README."""
 import math, os, re, sys
 
-OUT = sys.argv[1]
-os.makedirs(OUT, exist_ok=True)
+OUT = "assets"
 MONO = "'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono',monospace"
 
 
@@ -107,7 +106,7 @@ def banner():
 
 
 # ---------------------------------------------------------------- pixel avatar
-def avatar():
+def avatar(grid_only=False):
     N = 32
     g = [["." for _ in range(N)] for _ in range(N)]
 
@@ -142,6 +141,8 @@ def avatar():
     # floor shadow
     rect(5, 29, 22, 1, "5")
 
+    if grid_only:
+        return g
     pal = {"1": "#0f0f0f", "2": "#262626", "3": "#444", "4": "#6b6b6b", "5": "#9c9c9c", "6": "#cfcfcf", "7": "#fff"}
     S = 10
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{N*S}" height="{N*S}" viewBox="0 0 {N*S} {N*S}" shape-rendering="crispEdges">',
@@ -236,6 +237,9 @@ def poster():
 
 
 
-banner(); avatar(); poster()
-for f in sorted(os.listdir(OUT)):
-    print(f, os.path.getsize(f"{OUT}/{f}"))
+if __name__ == "__main__":
+    OUT = sys.argv[1]
+    os.makedirs(OUT, exist_ok=True)
+    banner(); avatar(); poster()
+    for f in sorted(os.listdir(OUT)):
+        print(f, os.path.getsize(f"{OUT}/{f}"))
