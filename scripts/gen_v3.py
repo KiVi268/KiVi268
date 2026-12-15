@@ -217,12 +217,12 @@ def neofetch():
     lx, vx, y0, lh = 450, 560, 82, 25
     rows = [("", "kivi"), ("", "─" * 28),
             ("role", "AI Solutions & Cloud Engineer"),
-            ("os", "Zorin OS · Ubuntu Server (headless)"),
-            ("host", "Raspberry Pi · CasaOS"),
+            ("os", "Linux"),
+            ("host", "self-hosted homelab"),
             ("cloud", "AWS serverless — Lambda · API GW · DynamoDB"),
             ("ai", "Claude · MCP · Copilot · Spec Kit"),
             ("shell", "bash · python · java"),
-            ("homelab", "Docker · CasaOS · Netbird"),
+            ("homelab", "Docker · containers · VPN"),
             ("focus", "clean code · system understanding"),
             ("quest", "shipping an end-to-end encrypted messenger"),
             ("uptime", "coding since 2022")]
@@ -260,10 +260,8 @@ kubectl rollout status deploy/api --timeout=120s
 fn main() { let msg = "hello, world"; println!("{msg}"); }
 resources: { Function: { Type: AWS::Serverless::Function, Properties: { Runtime: java21 } } }
 mcp.tool("search_docs", lambda q: index.query(q, top_k=5))
-ssh pi@homelab 'uptime && df -h / && docker ps --format "{{.Names}}"'
 val state = remember { mutableStateOf(emptyList<Chat>()) }
 try { return repo.findById(id).orElseThrow(); } catch (Exception e) { log.warn(e.getMessage()); }
-journalctl -u casaos --since today | grep -i error | tail -n 20
 python -m pytest -q && echo "green" || echo "red"
 cat /etc/os-release | head -n 2; uname -srm; free -h
 """.strip().splitlines()
@@ -339,7 +337,7 @@ def stack():
     W, H = 1200, 500
     o = window(10, 10, W - 20, H - 20, "tmux · kivi:stack")
     groups = [("~/cloud", [("λ", "Lambda"), ("API", "API GW"), ("DDB", "DynamoDB"), ("ID", "Cognito"), ("EB", "EventBridge"), ("SQS", "SQS")]),
-              ("~/ops", [("docker", "Docker"), ("kubernetes", "K8s"), ("gitlab", "GitLab CI"), ("linux", "Linux"), ("ubuntu", "Ubuntu"), ("raspberrypi", "RPi")]),
+              ("~/ops", [("docker", "Docker"), ("kubernetes", "K8s"), ("gitlab", "GitLab CI"), ("linux", "Linux"), ("ubuntu", "Ubuntu"), ("git", "Git")]),
               ("~/code", [("openjdk", "Java"), ("springboot", "Spring"), ("kotlin", "Kotlin"), ("rust", "Rust"), ("python", "Python"), ("gnubash", "Bash")]),
               ("~/ai+data", [("claude", "Claude"), ("modelcontextprotocol", "MCP"), ("githubcopilot", "Copilot"), ("github", "Spec Kit"), ("postgresql", "Postgres"), ("openapiinitiative", "OpenAPI")])]
     pw, ph = 560, 178
@@ -437,7 +435,7 @@ def monitor():
     # temps
     tx, ty, tw, th = 740, 232, 440, 120
     panel(tx, ty, tw, th, "³sensors")
-    for i, (k, v) in enumerate([("brain", "72°C"), ("tea", "91°C"), ("raspberry pi", "47°C")]):
+    for i, (k, v) in enumerate([("brain", "72°C"), ("tea", "91°C"), ("homelab", "47°C")]):
         y = ty + 36 + i * 28
         o.append(text(tx + 22, y, k, 12, TXT))
         o.append(f'<path d="M{tx+150} {y-4}H{tx+tw-90}" stroke="#2a2a2a" stroke-dasharray="2 4"/>')
@@ -477,7 +475,48 @@ def cava():
     save("cava.svg", svg(W, H, o))
 
 
+# ------------------------------------------------------------------ typing line (own, dark background)
+def typing():
+    W, H = 1200, 64
+    lines = ["kivi:~$ whoami", "AI Solutions & Cloud Engineer", "AWS · Serverless · GenAI · DevOps", "status: shipping an E2E-encrypted messenger"]
+    cw, fs, per, hold, gap = 11.0, 18, .06, 1.6, .25
+    o = [f'<rect width="{W}" height="{H}" fill="{BG}"/>']
+    starts, t = [], 0.0
+    for ln in lines:
+        starts.append(t)
+        t += len(ln) * per + hold + gap
+    T = t
+    defs = []
+    for i, ln in enumerate(lines):
+        n = len(ln)
+        w = n * cw
+        x0 = (W - w) / 2
+        s0, s1 = starts[i], starts[i] + n * per + hold
+        kts, ws = [0.0], [0.0]
+        for k in range(n + 1):
+            kts.append((s0 + k * per) / T); ws.append(k * cw)
+        kts.append(s1 / T); ws.append(0.0)
+        # dedupe monotonic keyTimes
+        pairs = []
+        for kt, wv in zip(kts, ws):
+            if pairs and abs(pairs[-1][0] - kt) < 1e-6:
+                pairs[-1] = (kt, wv)
+            else:
+                pairs.append((kt, wv))
+        kt = ";".join(f"{a:.5f}" for a, _ in pairs)
+        wv = ";".join(f"{b:.1f}" for _, b in pairs)
+        xv = ";".join(f"{x0 + b + 3:.1f}" for _, b in pairs)
+        op = ";".join("1" if (s0 / T - 1e-6) <= a < s1 / T else "0" for a, _ in pairs)
+        defs.append(f'<clipPath id="ty{i}"><rect x="{x0:.1f}" y="0" width="0" height="{H}">'
+                    f'<animate attributeName="width" values="{wv}" keyTimes="{kt}" calcMode="discrete" dur="{T:.2f}s" repeatCount="indefinite"/></rect></clipPath>')
+        o.append(f'<g clip-path="url(#ty{i})">' + text(x0, 39, ln, fs, "#e6e6e6", extra=f'textLength="{w:.0f}" lengthAdjust="spacingAndGlyphs"') + '</g>')
+        o.append(f'<rect y="22" width="10" height="22" fill="#e6e6e6" opacity="0">'
+                 f'<animate attributeName="x" values="{xv}" keyTimes="{kt}" calcMode="discrete" dur="{T:.2f}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="{op}" keyTimes="{kt}" calcMode="discrete" dur="{T:.2f}s" repeatCount="indefinite"/></rect>')
+    save("typing.svg", svg(W, H, o, "".join(defs)))
+
+
 if __name__ == "__main__":
-    statusbar(); hero(); neofetch(); glitch(); stack(); monitor(); cava()
+    statusbar(); hero(); typing(); neofetch(); glitch(); stack(); monitor(); cava()
     for f in sorted(os.listdir(OUT)):
         print(f, os.path.getsize(f"{OUT}/{f}"))
