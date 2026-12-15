@@ -30,6 +30,6 @@
 
 <img src="./assets/banner.svg" width="100%" alt="Blueprint sheet: KIVI in periodic-table tiles" />
 
-<sub><code>EOF — ./KiVi268 · built with too much tea and not enough sleep</code></sub>
+<sub><code>EOF — ./KiVi268 · amazed by everything, still expecting nothing</code></sub>
 
 </div>
