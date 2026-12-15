@@ -68,7 +68,7 @@ def banner():
 
     # --- scattered formulas
     formulas = [(560, 40, "∮ E·dl = −dΦ/dt"), (720, 372, "f(x) = Σ aₙ·cos(nωx)"), (40, 32, "λ = h / p"),
-                (630, 330, "∇·B = 0"), (420, 380, "O(n log n)"), (1110, 30, "e^{iπ} + 1 = 0"), (1090, 385, "P ≟ NP"),
+                (630, 330, "∇·B = 0"), (420, 380, "O(n log n)"), (1040, 30, "e^{iπ} + 1 = 0"), (1090, 385, "P ≟ NP"),
                 (210, 376, "∫ f(x) dx")]
     for x, y, t in formulas:
         o.append(f'<text x="{x}" y="{y}" fill="#5a5a5a" font-size="12" font-family="{MONO}" font-style="italic">{esc(t)}</text>')
